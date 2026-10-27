@@ -292,9 +292,10 @@ npm run dev
 ## Support
 
 For issues and questions:
-- Create an issue on [GitHub](https://github.com/yourusername/n8n-nodes-sumit/issues)
+- Create an issue on [GitHub](https://github.com/achiya-automation/n8n-nodes-sumit/issues)
 - Check [Sumit Help Center](https://help.sumit.co.il/) for API-related questions
 - Visit [n8n Community Forum](https://community.n8n.io/) for general n8n questions
+- Need Sumit connected to WhatsApp, a CRM or other systems, built and maintained for you? [Achiya Automation](https://achiya-automation.com/en/services/integrations/) maintains this node and builds custom Sumit integrations for Israeli businesses
 
 ---
 
