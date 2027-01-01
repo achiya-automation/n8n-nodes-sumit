@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # Signs the npm provenance statement that n8n requires
+      # Signs in to npm as a trusted publisher, without a token, and signs the provenance statement
       id-token: write
     steps:
       - uses: actions/checkout@v4
@@ -21,5 +21,3 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
