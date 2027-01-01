@@ -1,0 +1,378 @@
+import type { INodeProperties } from 'n8n-workflow';
+import { listControls, roleOptions, showFor, simplifyControl } from './common';
+
+export const stockDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['stock'] } },
+		options: [
+			{
+				name: 'Get Many',
+				value: 'list',
+				description: 'Retrieve the stock level of every item',
+				action: 'Get many stock levels',
+			},
+		],
+		default: 'list',
+	},
+	...listControls('stock', 'list', { simplify: false }),
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: showFor('stock', ['list'], 2),
+		options: [
+			{
+				displayName: 'Exclude Zero Stock',
+				name: 'ExcludeZeroStock',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to leave out items that are not in stock',
+			},
+		],
+	},
+];
+
+export const customerServiceDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['customerService'] } },
+		options: [
+			{
+				name: 'Create Ticket',
+				value: 'createTicket',
+				description: 'Create a new support ticket',
+				action: 'Create support ticket',
+			},
+		],
+		default: 'createTicket',
+	},
+	{
+		displayName: 'Subject',
+		name: 'ticketSubject',
+		type: 'string',
+		displayOptions: showFor('customerService', ['createTicket']),
+		default: '',
+		required: true,
+		description: 'The subject of the ticket',
+	},
+	{
+		displayName: 'Description',
+		name: 'ticketDescription',
+		type: 'string',
+		typeOptions: { rows: 4 },
+		displayOptions: showFor('customerService', ['createTicket']),
+		default: '',
+		required: true,
+		description: 'The text of the ticket',
+	},
+];
+
+export const websitePermissionsDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['websitePermissions'] } },
+		options: [
+			{
+				name: 'Remove',
+				value: 'removePermission',
+				description: 'Remove the access of a user to the organization',
+				action: 'Remove user permission',
+			},
+			{
+				name: 'Set',
+				value: 'setPermission',
+				description: 'Give a user access to the organization, or change the role of the user',
+				action: 'Set user permission',
+			},
+		],
+		default: 'setPermission',
+	},
+	{
+		displayName: 'User ID',
+		name: 'userId',
+		type: 'number',
+		displayOptions: showFor('websitePermissions', ['setPermission', 'removePermission']),
+		default: 0,
+		required: true,
+		description: 'The Sumit ID of the user',
+	},
+	{
+		displayName: 'Role',
+		name: 'role',
+		type: 'options',
+		displayOptions: showFor('websitePermissions', ['setPermission']),
+		options: roleOptions,
+		default: 'Shared',
+		required: true,
+		description: 'The role of the user in the organization',
+	},
+];
+
+export const websiteUsersDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['websiteUsers'] } },
+		options: [
+			{
+				name: 'Create',
+				value: 'createUser',
+				description: 'Create a new user and give access to the organization',
+				action: 'Create user',
+			},
+		],
+		default: 'createUser',
+	},
+	{
+		displayName: 'Name',
+		name: 'userName',
+		type: 'string',
+		displayOptions: showFor('websiteUsers', ['createUser']),
+		default: '',
+		required: true,
+		placeholder: 'e.g. Nathan Smith',
+		description: 'The full name of the user',
+	},
+	{
+		displayName: 'Email',
+		name: 'userEmail',
+		type: 'string',
+		placeholder: 'e.g. nathan@example.com',
+		displayOptions: showFor('websiteUsers', ['createUser']),
+		default: '',
+		required: true,
+		description: 'The email address of the user. A user that already exists is not changed.',
+	},
+	{
+		displayName: 'Password',
+		name: 'userPassword',
+		type: 'string',
+		typeOptions: { password: true },
+		displayOptions: showFor('websiteUsers', ['createUser']),
+		default: '',
+		required: true,
+		description: 'The password of the new user',
+	},
+	{
+		displayName: 'Role',
+		name: 'userRole',
+		type: 'options',
+		displayOptions: showFor('websiteUsers', ['createUser']),
+		options: roleOptions,
+		default: 'Shared',
+		required: true,
+		description: 'The role of the user in the organization',
+	},
+	{
+		displayName: 'Phone',
+		name: 'userPhone',
+		type: 'string',
+		displayOptions: showFor('websiteUsers', ['createUser'], 1),
+		default: '',
+		description: 'The phone number of the user',
+	},
+	{
+		displayName: 'Skip Activation',
+		name: 'skipActivation',
+		type: 'boolean',
+		displayOptions: showFor('websiteUsers', ['createUser'], 1),
+		default: false,
+		description: 'Whether the user can log in without confirming the email address',
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'userAdditionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: showFor('websiteUsers', ['createUser'], 2),
+		options: [
+			{
+				displayName: 'Phone',
+				name: 'Phone',
+				type: 'string',
+				default: '',
+				description: 'The phone number of the user',
+			},
+			{
+				displayName: 'Skip Activation',
+				name: 'SkipActivation',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the user can log in without confirming the email address',
+			},
+		],
+	},
+];
+
+const phoneField: INodeProperties = {
+	displayName: 'Phone',
+	name: 'Phone',
+	type: 'string',
+	default: '',
+	description: 'The phone number of the company',
+};
+const addressField: INodeProperties = {
+	displayName: 'Address',
+	name: 'Address',
+	type: 'string',
+	default: '',
+	description: 'The address of the company',
+};
+const corporateNumberField: INodeProperties = {
+	displayName: 'Corporate Number',
+	name: 'CorporateNumber',
+	type: 'string',
+	default: '',
+	description: 'The registration number of the company',
+};
+const websiteField: INodeProperties = {
+	displayName: 'Website',
+	name: 'Website',
+	type: 'string',
+	default: '',
+	placeholder: 'e.g. https://example.com',
+	description: 'The address of the website of the company',
+};
+
+export const companyDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['company'] } },
+		options: [
+			{
+				name: 'Create',
+				value: 'create',
+				description: 'Create a new company in Sumit. Sumit charges for it.',
+				action: 'Create company',
+			},
+			{
+				name: 'Get',
+				value: 'getDetails',
+				description: 'Retrieve the details of the company that owns the API key',
+				action: 'Get company',
+			},
+			{
+				name: 'Get Many Quotas',
+				value: 'listQuotas',
+				description: 'Retrieve a list of the usage quotas of the company',
+				action: 'Get many company quotas',
+			},
+			{
+				name: 'Update',
+				value: 'update',
+				description: 'Update the details of the company that owns the API key',
+				action: 'Update company',
+			},
+		],
+		default: 'getDetails',
+	},
+	{
+		displayName: 'Company Name',
+		name: 'companyName',
+		type: 'string',
+		displayOptions: showFor('company', ['create']),
+		default: '',
+		required: true,
+		description: 'The name of the company',
+	},
+	{
+		displayName: 'Company Email',
+		name: 'companyEmail',
+		type: 'string',
+		placeholder: 'e.g. nathan@example.com',
+		displayOptions: showFor('company', ['create']),
+		default: '',
+		required: true,
+		description: 'The email address of the company',
+	},
+	{
+		displayName: 'Plan',
+		name: 'companyPlan',
+		type: 'options',
+		displayOptions: showFor('company', ['create']),
+		options: [
+			{ name: 'Monthly', value: 'P1' },
+			{ name: 'Yearly', value: 'P1Yearly' },
+		],
+		default: 'P1',
+		required: true,
+		description: 'The Sumit plan of the new company',
+	},
+	{
+		displayName: 'Approve Payment',
+		name: 'approvePayment',
+		type: 'boolean',
+		displayOptions: showFor('company', ['create']),
+		default: false,
+		required: true,
+		description:
+			'Whether you approve that Sumit charges your saved payment method for the plan. Must be on to create a company.',
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'companyAdditionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: showFor('company', ['create']),
+		options: [addressField, corporateNumberField, phoneField, websiteField],
+	},
+	{
+		displayName: 'Company Name',
+		name: 'companyName',
+		type: 'string',
+		displayOptions: showFor('company', ['update'], 1),
+		default: '',
+		required: true,
+		description: 'The name of the company',
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'companyUpdateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: showFor('company', ['update']),
+		options: [
+			addressField,
+			corporateNumberField,
+			{
+				displayName: 'Email',
+				name: 'EmailAddress',
+				type: 'string',
+				placeholder: 'e.g. nathan@example.com',
+				default: '',
+				description: 'The email address of the company',
+			},
+			{
+				displayName: 'Name',
+				name: 'Name',
+				type: 'string',
+				default: '',
+				description: 'The name of the company',
+			},
+			phoneField,
+			websiteField,
+		],
+	},
+	simplifyControl('company', ['getDetails']),
+	...listControls('company', 'listQuotas', { simplify: false }),
+];

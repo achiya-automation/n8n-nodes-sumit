@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-sumit.sumitTrigger",
+	"nodeVersion": "2.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting", "Sales"],
+	"alias": ["Israel", "Invoice", "Receipt", "Accounting", "Billing"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/achiya-automation/n8n-nodes-sumit#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/achiya-automation/n8n-nodes-sumit#readme"
+			}
+		]
+	}
+}

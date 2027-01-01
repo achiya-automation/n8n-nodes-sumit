@@ -9,16 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # Signs in to npm as a trusted publisher, without a token, and signs the provenance statement
       id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
-      - run: npm run build
-      # provenance is signed via the job's OIDC id-token; auth via NPM_TOKEN. n8n verification requires --provenance.
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

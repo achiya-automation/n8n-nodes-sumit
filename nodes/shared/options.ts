@@ -1,0 +1,27 @@
+import type { INodePropertyOptions } from 'n8n-workflow';
+
+export const documentTypeOptions: INodePropertyOptions[] = [
+	{ name: 'Credit Donation Receipt', value: 14 },
+	{ name: 'Credit Expense Invoice', value: 20 },
+	{ name: 'Credit Expense Invoice Receipt', value: 19 },
+	{ name: 'Credit Expense Receipt', value: 21 },
+	{ name: 'Credit Invoice', value: 5 },
+	{ name: 'Credit Invoice and Receipt', value: 6 },
+	{ name: 'Credit Receipt', value: 7 },
+	{ name: 'Delivery Note', value: 9 },
+	{ name: 'Donation Receipt', value: 4 },
+	{ name: 'Expense Invoice', value: 16 },
+	{ name: 'Expense Invoice Receipt', value: 15 },
+	{ name: 'Expense Receipt', value: 17 },
+	{ name: 'Expense Request', value: 18 },
+	{ name: 'Goods Return Note', value: 10 },
+	{ name: 'Invoice', value: 0 },
+	{ name: 'Invoice and Receipt', value: 1 },
+	{ name: 'Order', value: 8 },
+	{ name: 'Payment Request', value: 13 },
+	{ name: 'Price Quotation', value: 12 },
+	{ name: 'Proforma Invoice', value: 3 },
+	{ name: 'Purchasing Order', value: 11 },
+	{ name: 'Receipt', value: 2 },
+	{ name: 'Supplier Payment', value: 22 },
+];
